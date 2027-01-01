@@ -5,6 +5,8 @@
 [![Pipeline checks](https://github.com/MohamedMagdy-MMD/earthquake-data-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MohamedMagdy-MMD/earthquake-data-platform/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/MohamedMagdy-MMD/earthquake-data-platform)](https://github.com/MohamedMagdy-MMD/earthquake-data-platform/releases/latest)
 
+[Sample data](data/sample/events.csv) · [Data dictionary](data/README.md#data-dictionary) · [Reproduce the checks](data/README.md#reproduce-the-pipeline-checks)
+
 [Engineering decisions](docs/decisions.md) · [Monitoring and recovery](docs/operations.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Copyright and attribution](NOTICE.md)
 
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
@@ -152,4 +154,3 @@ Set local database credentials in the ignored `.env` file. The [integration prob
 Backfill downloads multiple years of public records. Restart it to resume after interruption. Apply [the spatial setup](sql/02_spatial.sql), run `.\.venv\Scripts\python.exe src/sync.py`, then execute [the verification query](sql/08_verify.sql). Expect zeros in the first four columns. Source updates can change the trusted count.
 
 The published installer, connection helper and backfill consolidate the original local implementation. Measurements come from the working database. A complete rebuild of this package from an empty database has not been verified. The repository distributes code, diagrams and aggregate results only.
-
