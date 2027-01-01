@@ -2,6 +2,11 @@
 
 **Mohamed Magdy · MMD**  |  Data Engineering
 
+[![Pipeline checks](https://github.com/MohamedMagdy-MMD/earthquake-data-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MohamedMagdy-MMD/earthquake-data-platform/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/MohamedMagdy-MMD/earthquake-data-platform)](https://github.com/MohamedMagdy-MMD/earthquake-data-platform/releases/latest)
+
+[Engineering decisions](docs/decisions.md) · [Monitoring and recovery](docs/operations.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Copyright and attribution](NOTICE.md)
+
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-336791?logo=postgresql&logoColor=white)
 ![PostGIS](https://img.shields.io/badge/PostGIS-3.5-007568)
@@ -125,6 +130,8 @@ Each query ran four times per mode on one database snapshot. The figures average
 These checks establish internal consistency. They cannot confirm source completeness or real-world location accuracy. A source deletion, merged ID or correction missed by the overlap may require a separate reconciliation. Large responses accumulate in memory, and quality checks still scan the full current catalog.
 
 ## Run locally
+
+**Quick verification without the historical download.** After installing the dependencies below, run `python tests/run_postgis.py` with Docker running. This uses a temporary database and synthetic events. The [test and recovery guide](docs/operations.md) explains the checks and their limits.
 
 Use Python 3.14, PostgreSQL 17 on port 5432 and PostGIS 3.5. Create an empty development database named `mmd_earthquake`. Run [the schema installer](sql/01_schema.sql) in that database with permission to create the PostGIS extension.
 
