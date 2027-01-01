@@ -1,0 +1,2 @@
+cursor_utc,received,inserted,skipped,raw,core,trusted,active_errors,pending,missing_core,extra_core,stale_versions,database_mb,reconciliation
+2026-12-31T21:07:02.387612Z,163144,137510,25634,1829002,1829002,1828998,4,0,0,0,0,2608,PASS

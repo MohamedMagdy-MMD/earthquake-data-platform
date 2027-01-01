@@ -1,0 +1,5 @@
+workload,baseline_ms,planner_ms,reported_speedup,rows,baseline_blocks,planner_blocks
+Partial index,258.220,0.115,2251.92,147,38448,129
+High magnitude,266.565,0.573,464.94,153,38448,162
+Network and date,340.305,1.049,324.41,1660,38448,1026
+Date range,326.943,6.381,51.24,12252,38448,10130
